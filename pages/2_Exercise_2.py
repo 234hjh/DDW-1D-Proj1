@@ -10,23 +10,16 @@ st.header("Exercise 2")
 
 def sort_numbers():
     # TODO: Task 1
-    #
-    # Read the numbers entered by the user from session_state
-    numbers: str = st.session_state.numbers
-
-    # Create the list of integers from the string
-    # array_int: list[int] = None
-
-    # call my_sort() to sort the list of integers
-
-    # call create_string() to convert the list to a single string
-    # array_str: str = None
-
-    # store into session_state
-
-    ### your code ###
-
-    st.session_state['sorted_numbers'] = array_str
+    # 1. Read input
+    numbers_str = st.session_state.numbers
+    # 2. Convert to list of ints
+    array_int = [int(x.strip()) for x in numbers_str.split(',')]
+    # 3. Sort
+    my_sort(array_int)
+    # 4. Convert back to string using your library function
+    result_str = create_string(array_int)
+    # 5. Store the result (Fix line 27 here!)
+    st.session_state['sorted_numbers'] = result_str
 
 
 def clear():
@@ -41,16 +34,16 @@ if 'sorted_numbers' not in st.session_state:
 
 st.text_input("Enter integers separated by comma:", key="numbers")
 
-# TODO: Task 2
-#
-# Create a button which calls sort_numbers when it is clicked.
-# st.button(something, on_click=something)
+# Sort Button
+st.button("Sort", on_click=sort_numbers)
 
-# Display the sorted_numbers from the session_state in this format:
-# Sorted Numbers: ...
-# st.write(your code here)
+# Display result
+if 'sorted_numbers' in st.session_state:
+    st.write(f"Sorted Numbers: {st.session_state.sorted_numbers}")
 
-# Create a button which calls clear() when it is clicked
-# st.button(your code here)
+# Clear Button
+def clear():
+    st.session_state.numbers = ""
+    st.session_state.sorted_numbers = ""
 
-### your code ###
+st.button("Clear", on_click=clear)

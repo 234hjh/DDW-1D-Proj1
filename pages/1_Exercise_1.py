@@ -9,39 +9,34 @@ st.set_page_config(
 st.header("Exercise 1")
 
 
+
+
 def generate():
     # TODO: Task 1
-    #
-    # replace the None to call the gen_random_int() function
-    # array: list[int] = None
-
-    # call create_string() function to convert the list to a single string
-    # array_str: str = None
-
-    # store into session_state
-    ### your code ###
-
+# 1. Generate 10 random integers with current time as seed
+    seed = int(datetime.now().timestamp())
+    array = gen_random_int(10, seed)
+    
+    # 2. Create a single string from the list
+    array_str = create_string(array)
+    
+    # 3. Store the string into session state
     st.session_state['numbers'] = array_str
 
 
 def sort_generated_numbers():
     # TODO: Task 2
     #
-    # Retrieves the generated number from the session_state
-    numbers: str = st.session_state.numbers
-
-    # Write code to create a list of integers
-    # array_int: list[int] = None
-
-    # Sort the list using my_sort() function
-
-    # convert the list to a single string by calling create_string() funcation
-    # array_str: str = None
-
-    # store in session_state
-    ### your code ###
-
-    st.session_state['sorted_numbers'] = array_str
+    # 1. Get string from session state
+    num_str = st.session_state.get('numbers', "")
+    if num_str:
+        # 2. Convert string back to list of integers
+        # Remove the trailing period and split by comma
+        array = [int(x) for x in num_str.replace('.', '').split(', ')]
+        # 3. Sort using your library function
+        my_sort(array)
+        # 4. Convert back to string and 5. Store in session state
+        st.session_state['sorted_numbers'] = create_string(array)
 
 
 def clear():
@@ -61,9 +56,10 @@ st.write("Generated Numbers:", st.session_state['numbers'])
 
 # TODO: Task 3
 #
-# Write code to create a button called "Sort" and
-# bind it to sort_generated_numbers() function
-# st.button(your code here)
+st.button("Sort", on_click=sort_generated_numbers)
+
+if 'sorted_numbers' in st.session_state and st.session_state['sorted_numbers']:
+    st.write(f"Sorted Numbers: {st.session_state['sorted_numbers']}")
 
 # Write a code to display the sorted numbers in this format:
 # Sorted Numbers: list of numbers
@@ -74,3 +70,7 @@ st.write("Generated Numbers:", st.session_state['numbers'])
 
 # this code is provided to clear the page
 st.button("Clear", on_click=clear)
+
+
+
+
